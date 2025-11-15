@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaForge Studios</title>
+    <style>
+      :root {
+        --bg: #f8f9fa;
+        --text: #222;
+        --accent: #6c63ff;
+        --card-bg: #fff;
+      }
+      body.dark {
+        --bg: #121212;
+        --text: #eee;
+        --accent: #00bfff;
+        --card-bg: #1e1e1e;
+      }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        transition: background 0.3s, color 0.3s;
+      }
+      header {
+        background: var(--accent);
+        padding: 1rem 2rem;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      nav h1 {
+        margin: 0;
+        color: white;
+        font-size: 1.8rem;
+        animation: pulse 2s infinite;
+      }
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 1rem;
+      }
+      nav a,
+      #toggle-theme {
+        color: white;
+        text-decoration: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+      .hero {
+        text-align: center;
+        padding: 5rem 2rem;
+        background: linear-gradient(to right, var(--accent), #ff6f61);
+        color: white;
+      }
+      .hero img {
+        width: 100px;
+        margin-bottom: 1rem;
+        border-radius: 50%;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      }
+      .hero h2 {
+        font-size: 2.5rem;
+        animation: glow 2s ease-in-out infinite alternate;
+      }
+      .hero button {
+        padding: 0.7rem 1.2rem;
+        background: white;
+        color: var(--accent);
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+        border-radius: 5px;
+        margin-top: 1rem;
+        transition: transform 0.3s;
+      }
+      .hero button:hover {
+        transform: scale(1.05);
+      }
+      section {
+        padding: 3rem 2rem;
+        opacity: 0;
+        transform: translateY(50px);
+        transition: opacity 1s ease, transform 1s ease;
+      }
+      section.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      h2 {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+      .card-container {
+        display: flex;
+        gap: 2rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .card {
+        background: var(--card-bg);
+        padding: 1rem;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        flex: 1 1 300px;
+        max-width: 350px;
+        transition: transform 0.3s;
+      }
+      .card:hover {
+        transform: translateY(-5px);
+      }
+      .card img {
+        width: 100%;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+      }
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        max-width: 400px;
+        margin: auto;
+      }
+      input,
+      textarea {
+        padding: 0.7rem;
+        border: 1px solid var(--accent);
+        border-radius: 5px;
+        font-size: 1rem;
+      }
+      button[type="submit"] {
+        background: var(--accent);
+        color: white;
+        border: none;
+        padding: 0.7rem;
+        cursor: pointer;
+        font-weight: bold;
+        border-radius: 5px;
+      }
+      #form-response {
+        text-align: center;
+        margin-top: 1rem;
+        font-weight: bold;
+        color: var(--accent);
+      }
+      footer {
+        text-align: center;
+        padding: 1rem;
+        background: var(--accent);
+        color: white;
+      }
+
+      @keyframes glow {
+        from {
+          text-shadow: 0 0 10px white;
+        }
+        to {
+          text-shadow: 0 0 20px yellow;
+        }
+      }
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <h1>PassionStudios</h1>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="tel:+91 89295 66583">Contact</a></li>
+          <li><button id="toggle-theme">🌙</button></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section id="home" class="hero visible">
+      <img src="image.png" alt="Logo" />
+      <h2>Crafting Digital Legends</h2>
+      <p>
+        We blend code, design, and storytelling to build unforgettable web
+        experiences.
+      </p>
+      <button onclick="scrollToSection('projects')">Explore Our Work</button>
+    </section>
+
+    <section id="projects">
+      <h2>Featured Projects</h2>
+      <div class="card-container">
+        <div class="card">
+          <img
+            src="image1.png"
+            alt="Restaurant Project"
+          />
+          <h3>Gourmet Grove</h3>
+          <p>
+            A multi-page restaurant website with parallax, dark mode, and
+            interactive menu. Built for immersive dining experiences.
+          </p>
+        </div>
+        <div class="card">
+          <img
+            src="image2.png"
+            alt="Microprocessor Project"
+          />
+          <h3>8085 Mastery</h3>
+          <p>
+            Interactive cheat sheet for microprocessor instructions and
+            flags—built for learners and educators alike.
+          </p>
+        </div>
+        <div class="card">
+  <img
+    src="image3.png"
+    alt="Brand Identity Project"
+  />
+  <h3>BrandForge</h3>
+  <p>
+    Complete branding toolkit for startups—logos, colors, typography,
+    and web presence. Designed to ignite identity.
+  </p>
+</div>
+</div>
+</section>
+<section id="why-us" class="visible">
+  <h2>Why Choose NovaForge?</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; margin-top: 2rem;">
+    
+    <div style="flex: 1 1 300px; background: linear-gradient(135deg, #e0f7fa, #b2ebf2); padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+      <h3 style="color: #00796b;">🔧 What We Do</h3>
+      <ul style="padding-left: 1rem; line-height: 1.6;">
+        <li>🎨 Custom Web Design & UI/UX Strategy</li>
+        <li>⚙ Frontend Development with HTML, CSS, JS</li>
+        <li>📱 Responsive & Mobile-First Layouts</li>
+        <li>🌗 Dark Mode, Animations, and Interactivity</li>
+        <li>🚀 Branding Kits: Logos, Typography, Color Systems</li>
+        <li>🧠 Tactical Content & Copywriting</li>
+      </ul>
+    </div>
+
+    <div style="flex: 1 1 300px; background: linear-gradient(135deg, #fce4ec, #f8bbd0); padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+      <h3 style="color: #c2185b;">🌟 What Makes Us Special</h3>
+      <ul style="padding-left: 1rem; line-height: 1.6;">
+        <li>🧬 Human-centric design with emotional intelligence</li>
+        <li>🧪 Tactical experimentation and iterative refinement</li>
+        <li>🎯 Mission-driven storytelling and visual clarity</li>
+        <li>🛡 Performance-optimized, lightweight builds</li>
+        <li>🧩 Modular, scalable code architecture</li>
+      </ul>
+    </div>
+
+    <div style="flex: 1 1 300px; background: linear-gradient(135deg, #e8f5e9, #c8e6c9); padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+      <h3 style="color: #388e3c;">💡 Why Clients Choose Us</h3>
+      <p style="line-height: 1.6;">
+        Because we listen. We adapt. We build with purpose.  
+        NovaForge isn’t just a studio—it’s a mindset.  
+        We turn ideas into impact, and brands into legends.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section id="collaborate" class="visible">
+  <h2>Let’s Collaborate</h2>
+  <p style="text-align: center; max-width: 600px; margin: auto; font-size: 1.1rem;">
+    Whether you're building a brand, launching a product, or dreaming up something bold—
+    we’re ready to help. Reach out and let’s forge something unforgettable.
+  </p>
+  <div style="text-align: center; margin-top: 2rem">
+    <a
+      href="mailto:hello@novaforge.studio"
+      style="color: var(--accent); font-weight: bold; font-size: 1.2rem"
+    >📧 Passionstudios@gmail.com</a>
+    <div style="margin-top: 1rem">
+    <a href="tel:+91 89295 66583" style="text-decoration: none;"> Contact us</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>
+    © 2025 NovaForge Studios | Designed with passion, built for legends.
+  </p>
+</footer>
+
+<script>
+  document.getElementById("toggle-theme").addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+  });
+
+  function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+  }
+
+  // Scroll-triggered reveal animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.2,
+  });
+
+  document.querySelectorAll("section").forEach((section) => {
+    if (!section.classList.contains("hero")) {
+      observer.observe(section);
+    }
+  });
+</script>
+</body>
+</html>
